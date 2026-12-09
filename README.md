@@ -63,4 +63,5 @@ Makefile             test、demo 和 run 快捷命令
 
 - [HTTP 接口](docs/API.md)与[HTTP 示例请求](examples/actions.http)
 - [端到端演示](docs/SCENARIO.md)
+- [两秒一拍校验台：错拍判定、处置与借盒](docs/VERIFICATION.md)
 - [备份与恢复](docs/OPERATIONS.md)

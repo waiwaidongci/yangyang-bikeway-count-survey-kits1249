@@ -23,6 +23,17 @@
 | `incident-history` | 回溯开单、更新和闭单证据 |
 | `recall-bikeway-count-kits` | 生成候选或按不变量给出暂停状态 |
 | `release-survey-kit` | 将仍有效的候选签成现场回执 |
+| `register-verification-bench` | 登记每两秒一拍的校验台 |
+| `record-counter-verification` | 同盒同台整组判起拍时刻、连续性与超速，落错拍证据 |
+| `issue-conformity-certificate` | 由台给盒签在用合格证 |
+| `plan-misbeat-disposition` | 枚举每种停盒数下的最少撤证数并给推荐处置 |
+| `apply-misbeat-disposition` | 停盒/停台并撤掉停台签发的在用证 |
+| `record-bench-reinspection` | 晚到复检，台完好则恢复误撤证、洗清该台错拍 |
+| `lend-counter-box` | 按停用、未清错拍与有效证判定盒能否借出 |
+
+校验台每两秒打一拍。同盒同台连续测的各张单只有对得上同一个起拍时刻、首尾相接且整组不超速才算合格；
+逐单独立折算容量会让拆单误报超速。错拍边的根因是盒坏或台坏，处置是盒/台二分图上的点覆盖，
+规则与接口见[校验台说明](docs/VERIFICATION.md)。
 
 用于计时的数字为 UTC Unix 秒，除业务单独描述的收货截止外，区间左闭右开。演示从干净测量开始，随后补录一批有偏差的数据，观察暂停判定，再用新帧修正和签发。在新 SQLite 文件中可以重放同一次工作流程。签发只交付一张决策记录，后续实物交接沿用现场台账。
 

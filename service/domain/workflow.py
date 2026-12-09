@@ -1,5 +1,5 @@
 """Connect measured operation evidence to incident reports and live decisions."""
-from . import diagnostics, dispatches, inventory, observations
+from . import diagnostics, dispatches, inventory, observations, verification
 from . import counter_kits as rules
 
 
@@ -8,6 +8,7 @@ def configure(db):
     observations.configure(db)
     diagnostics.configure(db)
     dispatches.configure(db)
+    verification.configure(db)
 
 
 def stage(db, data):
@@ -41,6 +42,7 @@ ACTIONS = {
     "inspect-recommendation": dispatches.inspect,
     "inspect-release": dispatches.receipt_detail,
     "list-releases": dispatches.release_history,
+    **verification.ACTIONS,
     **getattr(rules, "ACTIONS", {}),
 }
 

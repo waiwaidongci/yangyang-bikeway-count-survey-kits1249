@@ -1,0 +1,201 @@
+[
+  {
+    "action": "register-verification-bench",
+    "data": {
+      "bench": "bench-1",
+      "registered_at": 1000,
+      "note": "一号校验台"
+    },
+    "expect": {
+      "bench": "bench-1"
+    }
+  },
+  {
+    "action": "register-verification-bench",
+    "data": {
+      "bench": "bench-2",
+      "registered_at": 1000,
+      "note": "二号校验台"
+    },
+    "expect": {
+      "bench": "bench-2"
+    }
+  },
+  {
+    "action": "record-counter-verification",
+    "data": {
+      "recorded_at": 2000,
+      "orders": [
+        {
+          "order_id": "clean-1",
+          "box": "box-a",
+          "bench": "bench-1",
+          "start_at": 100,
+          "end_at": 104,
+          "ticks": 2
+        },
+        {
+          "order_id": "clean-2",
+          "box": "box-a",
+          "bench": "bench-1",
+          "start_at": 104,
+          "end_at": 106,
+          "ticks": 1
+        }
+      ]
+    },
+    "expect": {
+      "order_count": 2,
+      "misbeat_count": 0
+    }
+  },
+  {
+    "action": "record-counter-verification",
+    "data": {
+      "recorded_at": 2100,
+      "orders": [
+        {
+          "order_id": "a-1",
+          "box": "box-a",
+          "bench": "bench-1",
+          "start_at": 100,
+          "end_at": 104,
+          "ticks": 2
+        },
+        {
+          "order_id": "a-2",
+          "box": "box-a",
+          "bench": "bench-1",
+          "start_at": 105,
+          "end_at": 108,
+          "ticks": 1
+        },
+        {
+          "order_id": "b-1",
+          "box": "box-b",
+          "bench": "bench-2",
+          "start_at": 200,
+          "end_at": 204,
+          "ticks": 3
+        }
+      ]
+    },
+    "expect": {
+      "order_count": 3,
+      "misbeat_count": 3
+    }
+  },
+  {
+    "action": "issue-conformity-certificate",
+    "data": {
+      "certificate_id": "cert-1",
+      "box": "box-a",
+      "bench": "bench-1",
+      "issued_at": 3000
+    },
+    "expect": {
+      "status": "in_use"
+    }
+  },
+  {
+    "action": "issue-conformity-certificate",
+    "data": {
+      "certificate_id": "cert-2",
+      "box": "box-b",
+      "bench": "bench-2",
+      "issued_at": 3000
+    },
+    "expect": {
+      "status": "in_use"
+    }
+  },
+  {
+    "action": "issue-conformity-certificate",
+    "data": {
+      "certificate_id": "cert-3",
+      "box": "box-c",
+      "bench": "bench-1",
+      "issued_at": 3000
+    },
+    "expect": {
+      "status": "in_use"
+    }
+  },
+  {
+    "action": "plan-misbeat-disposition",
+    "data": {},
+    "expect": {
+      "recommended": {
+        "stopped_boxes": [
+          "box-a",
+          "box-b"
+        ],
+        "stopped_benches": [],
+        "revoked_certificates": 0,
+        "stopped_box_count": 2
+      }
+    }
+  },
+  {
+    "action": "apply-misbeat-disposition",
+    "data": {
+      "operator": "lead",
+      "applied_at": 4000,
+      "stopped_boxes": [],
+      "stopped_benches": [
+        "bench-1",
+        "bench-2"
+      ]
+    },
+    "expect": {
+      "revoked_count": 3
+    }
+  },
+  {
+    "action": "record-bench-reinspection",
+    "data": {
+      "bench": "bench-1",
+      "reinspected_at": 5000,
+      "healthy": true,
+      "detail": "晚到复检确认完好"
+    },
+    "expect": {
+      "bench": "bench-1",
+      "healthy": true,
+      "reinstated_certificates": [
+        "cert-1",
+        "cert-3"
+      ]
+    }
+  },
+  {
+    "action": "lend-counter-box",
+    "data": {
+      "box": "box-a",
+      "requested_at": 5100
+    },
+    "expect": {
+      "borrowable": true
+    }
+  },
+  {
+    "action": "list-conformity-certificates",
+    "data": {
+      "box": "box-a"
+    },
+    "expect": {
+      "certificates": [
+        {
+          "certificate_id": "cert-1",
+          "box": "box-a",
+          "bench": "bench-1",
+          "issued_at": 3000,
+          "status": "reinstated",
+          "revoked_at": null,
+          "revoke_reason": null,
+          "reinstated_at": 5000
+        }
+      ]
+    }
+  }
+]

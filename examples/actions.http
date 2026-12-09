@@ -128,3 +128,111 @@ Content-Type: application/json
   ],
   "minimum_battery": 60
 }
+```
+
+###
+
+# 校验台：登记两台（Expected HTTP 200）
+POST {{base}}/v1/actions/register-verification-bench
+Content-Type: application/json
+
+{
+  "bench": "bench-1",
+  "registered_at": 1000
+}
+
+###
+
+# 同盒同台连续两张单，对得上同一起拍时刻，整组合格（misbeat_count = 0）
+POST {{base}}/v1/actions/record-counter-verification
+Content-Type: application/json
+
+{
+  "recorded_at": 2000,
+  "orders": [
+    {
+      "order_id": "clean-1",
+      "box": "box-a",
+      "bench": "bench-1",
+      "start_at": 100,
+      "end_at": 104,
+      "ticks": 2
+    },
+    {
+      "order_id": "clean-2",
+      "box": "box-a",
+      "bench": "bench-1",
+      "start_at": 104,
+      "end_at": 106,
+      "ticks": 1
+    }
+  ]
+}
+
+###
+
+# 错拍：第二张单起点偏离两秒网格，第三张单超速
+POST {{base}}/v1/actions/record-counter-verification
+Content-Type: application/json
+
+{
+  "recorded_at": 2100,
+  "orders": [
+    {
+      "order_id": "a-1",
+      "box": "box-a",
+      "bench": "bench-1",
+      "start_at": 100,
+      "end_at": 104,
+      "ticks": 2
+    },
+    {
+      "order_id": "a-2",
+      "box": "box-a",
+      "bench": "bench-1",
+      "start_at": 105,
+      "end_at": 108,
+      "ticks": 1
+    },
+    {
+      "order_id": "b-1",
+      "box": "box-b",
+      "bench": "bench-2",
+      "start_at": 200,
+      "end_at": 204,
+      "ticks": 3
+    }
+  ]
+}
+
+###
+
+# 每种停盒数量下最少撤几张证，以及推荐处置
+POST {{base}}/v1/actions/plan-misbeat-disposition
+Content-Type: application/json
+
+{}
+
+###
+
+# 晚到复检确认 bench-1 完好：恢复该台误撤的证、洗清该台错拍
+POST {{base}}/v1/actions/record-bench-reinspection
+Content-Type: application/json
+
+{
+  "bench": "bench-1",
+  "reinspected_at": 5000,
+  "healthy": true,
+  "detail": "晚到复检确认完好"
+}
+
+###
+
+# 借盒出门校验
+POST {{base}}/v1/actions/lend-counter-box
+Content-Type: application/json
+
+{
+  "box": "box-a",
+  "requested_at": 5100
+}
